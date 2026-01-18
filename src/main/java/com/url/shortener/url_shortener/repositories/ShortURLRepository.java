@@ -10,5 +10,5 @@ public interface ShortURLRepository extends JpaRepository<ShortURL, Long> {
 
     Optional<ShortURL> findByHash(String hash);
 
-    Optional<ShortURL> findByOriginalUrl(String url);
+    Optional<ShortURL> findByShortUrl(String url);
 }

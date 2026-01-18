@@ -7,12 +7,13 @@ import com.url.shortener.url_shortener.repositories.ShortURLRepository;
 import com.url.shortener.url_shortener.services.URLShortenerService;
 import com.url.shortener.url_shortener.utils.UrlHashUtil;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
 
 import java.sql.Date;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+@Service
 public class URLShortenerImpl implements URLShortenerService {
 
     @Autowired
@@ -36,13 +37,13 @@ public class URLShortenerImpl implements URLShortenerService {
 
     @Override
     public ShortURLResDTO getURLByHash(String hash) {
-
         Optional<ShortURL> shortURL = shortURLRepository.findByHash(hash);
         return new ShortURLResDTO(shortURL.get().getOriginalUrl(), shortURL.get().getShortUrl());
     }
 
     @Override
-    public ShortURLResDTO getShortURL(String url) {
-        return null;
+    public ShortURLResDTO getShortURL(String hashedUrl) {
+        Optional<ShortURL> shortURL = shortURLRepository.findByShortUrl(hashedUrl);
+        return new ShortURLResDTO(shortURL.get().getOriginalUrl(), shortURL.get().getShortUrl());
     }
 }
